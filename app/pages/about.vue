@@ -36,9 +36,9 @@
       icon: 'i-lucide-gamepad-2'
     },
     {
-      date: 'Expected Graduation: May 2027',
+      date: 'Expected Graduation: May 2028',
       title: 'University of Southern California',
-      description: `Master's in Computer Science - Game Development (CSGD)`,
+      description: 'M.S. in Game Design and Development',
       icon: 'i-lucide-graduation-cap'
     }
   ])
@@ -150,7 +150,7 @@ class="blog-content"
 
           <div
             id="contact"
-            class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto px-6 items-stretch"
+            class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto px-6 items-stretch"
           >
             <div
               v-for="link in footer?.links"

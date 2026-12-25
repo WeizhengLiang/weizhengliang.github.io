@@ -8,7 +8,7 @@ content: |
 
   ### Technical & Creative Background
 
-  I bring a unique blend of software engineering rigor and player-focused design. With a Master’s in Computer Science – Game Development from USC (in progress) and a Bachelor’s in Computer Science from Rutgers, I’ve built projects ranging from data-driven combat frameworks to physics-based gameplay systems, always prioritizing performance, clarity, and player joy.
+  I bring a unique blend of software engineering rigor and player-focused design. With an M.S. in Game Design and Development from USC (in progress) and a Bachelor’s in Computer Science from Rutgers, I’ve built projects ranging from data-driven combat frameworks to physics-based gameplay systems, always prioritizing performance, clarity, and player joy.
 
   ### Professional Experience
 
@@ -20,7 +20,7 @@ content: |
 
   ### What I’m Doing
 
-  I’m currently building a TFT-like, data-driven rotating mode auto chess sandbox using Unreal Engine and C++. This project focuses on modular gameplay systems, highly customizable rulesets, and flexible content pipelines — giving designers the freedom to create and players to experiment with unique game modes.
+  I’m the technical director of Final Spark, an MFA thesis game made in Unity. I built its first prototypes and the tools that let designers change cards, enemies and fights without writing code. You can play the [web prototype](https://final-spark-games.github.io/Summer-Prototype/).
 
   ### Beyond Development
 
