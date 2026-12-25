@@ -43,13 +43,6 @@ export default defineAppConfig({
         'aria-label': 'Linkedin address'
       },
       {
-        'icon': 'i-el:phone',
-        'to': '',
-        'account': '305-505-8689',
-        'target': '',
-        'aria-label': 'Phone Number'
-      },
-      {
         'icon': 'i-simple-icons-github',
         'to': 'https://github.com/weizhengliang',
         'target': '_blank',
