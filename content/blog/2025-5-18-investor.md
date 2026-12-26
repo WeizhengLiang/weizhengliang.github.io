@@ -20,7 +20,7 @@ author:
   </div>
   <div class="project-info-item">
     <strong class="project-info-label">Tool</strong><br>
-    C+  &nbsp;  Unity  &nbsp;  Figma  &nbsp;  Adobe Illustrator
+    C#  &nbsp;  Unity  &nbsp;  Figma  &nbsp;  Adobe Illustrator
   </div>
   <div class="project-info-item">
     <strong class="project-info-label">Role</strong><br>
@@ -132,7 +132,7 @@ By analyzing your emotional choices, finances, and "rationality" score, the game
     </div>
     <div class="timeline-step-title">Research & Ideation</div>
     <p class="timeline-step-desc">
-      BInspired by recent economic turmoil and my fascination with market behavior, I began Duke University's Behavioral Finance course with Prof. Emma Rasiel. After reviewing key literature, I drafted the game's concept and core mechanics.
+      Inspired by recent economic turmoil and my fascination with market behavior, I began Duke University's Behavioral Finance course with Prof. Emma Rasiel. After reviewing key literature, I drafted the game's concept and core mechanics.
     </p>
     <li class="timeline-step-desc text-sm">Completed Behavioral Finance course by Prof. Emma Rasiel (Duke University)</li>
     <li class="timeline-step-desc text-sm">Reviewed key literature:</li>
