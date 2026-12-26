@@ -20,7 +20,7 @@ author:
   </div>
   <div class="project-info-item">
     <strong class="project-info-label">Tool</strong><br>
-    C+  &nbsp;  Unity  &nbsp;  UI & UX Design
+    C#  &nbsp;  Unity  &nbsp;  UI & UX Design
   </div>
   <div class="project-info-item">
     <strong class="project-info-label">Role</strong><br>
@@ -36,7 +36,7 @@ It all started with a simple question: What if a game could teach players to see
 
 <figure class="blog-img-container">
   <img src="/img/projects/polyspell/qudrilateral_form.png" class="blog-img" alt="img" loading="lazy" />
-  <figcaption class="blog-img-caption">PolySpell gameplay screenshot: Bob creating a qudrilateral trail to cast a spell</figcaption>
+  <figcaption class="blog-img-caption">PolySpell gameplay screenshot: Bob creating a quadrilateral trail to cast a spell</figcaption>
 </figure>
 
 ## Core Features Pattern-Based Combat
@@ -161,54 +161,60 @@ Throughout the development process, I maintained close communication with playte
 ## Game Flow and Key Code Snippets
 
 <figure class="blog-img-container">
-  <img src="/img/projects/polyspell/flow.png" class="blog-img-large" alt="img" loading="lazy" />
+  <img src="/img/projects/polyspell/flow.png" class="blog-img-xs" alt="img" loading="lazy" />
 </figure>
 
 ### Key Algorithms
 
+These snippets are shortened from the game's source code.
+
 #### Polygon Recognition
 
-Winding number algorithm for accurate point-in-polygon detection
+Ray casting algorithm for point-in-polygon detection. A point is inside the shape when a ray from it crosses the edges an odd number of times.
 
 ```csharp
-bool IsPointInPolygon(Vector2 point, Vector2[] vertices) {
-    int windingNumber = 0;
-    for (int i = 0; i < vertices.Length; i++) {
-        int next = (i + 1) % vertices.Length;
-        if (vertices[i].y <= point.y) {
-            if (vertices[next].y > point.y && IsLeft(vertices[i], vertices[next], point) > 0)
-                windingNumber++;
+bool IsPointInPolygon(Vector2 point, Vector2 startEndTrailPoint)
+{
+    int intersectCount = 0;
+
+    var list = new List<Vector2> { startEndTrailPoint };
+    list.AddRange(segmentEndPositions);
+    list.Add(startEndTrailPoint);
+
+    for (int i = 1; i < list.Count; i++)
+    {
+        Vector2 v1 = list[i];
+        Vector2 v2 = list[i - 1];
+
+        if ((v1.y > point.y) != (v2.y > point.y) &&
+            (point.x < (v2.x - v1.x) * (point.y - v1.y) / (v2.y - v1.y) + v1.x))
+        {
+            intersectCount++;
         }
-        else if (vertices[next].y <= point.y && IsLeft(vertices[i], vertices[next], point) < 0)
-            windingNumber--;
     }
-    return windingNumber != 0;
+
+    return (intersectCount % 2) == 1;
 }
 ```
 
-#### Dynamic Ball Physics
+#### Ball Bounce
 
-Custom physics system for smooth ball movement and collision handling
+The ball reflects off each surface and leaves at a fixed bounce speed
 
 ```csharp
-void UpdateBallPhysics(Ball ball) {
-    Vector2 velocity = ball.GetVelocity();
-    float speed = velocity.magnitude;
+private void OnCollisionEnter2D(Collision2D col)
+{
+    var normal = col.contacts[0].normal;
+    var reflection = currentDirection - 2 * Vector2.Dot(currentDirection, normal) * normal;
+    currentDirection = reflection;
 
-    // Apply energy loss over time
-    speed *= (1 - energyLossRate * Time.deltaTime);
-
-    // Update velocity with new speed
-    ball.SetVelocity(velocity.normalized * speed);
-
-    // Check for collisions and apply bounce effects
-    HandleCollisions(ball);
+    rb.velocity = currentDirection * bounceForce;
 }
 ```
 
 ## Learning Outcome
 
-Deepened understanding of game physics, procedural generation, and the importance of iterative design based on player feedback
+Deepened understanding of game physics and the importance of iterative design based on player feedback
 
 ### Conclusion
 
@@ -220,7 +226,7 @@ PolySpell successfully achieved its goal of creating an engaging 2D roguelike th
 
 ### Reflection
 
-Developing PolySpell was a transformative experience that taught me invaluable lessons. From integrating the winding number algorithm to refining gameplay based on user feedback, this project emphasized the importance of persistence and maintaining a holistic view of development. It reinforced the critical role of feedback and iterative design in crafting a polished and engaging final product.
+Developing PolySpell was a transformative experience that taught me invaluable lessons. From integrating the ray casting algorithm to refining gameplay based on user feedback, this project emphasized the importance of persistence and maintaining a holistic view of development. It reinforced the critical role of feedback and iterative design in crafting a polished and engaging final product.
 
 ## Future Plans
 
@@ -232,5 +238,3 @@ While PolySpell has achieved its initial goals, there are exciting features plan
 These additions aim to enhance the social aspect of the game while maintaining its core focus on creative spell-casting and strategic gameplay.
 
 **Play game**: [PolySpell——Where Shapes Cast Spells](https://play.unity.com/en/games/1e487e88-1290-4639-9562-490eca0f9a66/polyspell-v01)
-
-**Source code**: [Source Code of PolySpell](https://github.com/WeizhengLiang/PolySpell).
