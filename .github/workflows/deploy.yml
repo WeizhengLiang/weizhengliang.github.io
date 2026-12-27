@@ -1,9 +1,10 @@
 name: Deploy to GitHub Pages
 
+# Publishes the site of WeizhengLiang/portfolio at https://weizhengliang.github.io/.
+# Run it by hand after a change in the portfolio or resume repository.
 on:
   push:
     branches: [main]
-  # Allows you to run the workflow manually from the GitHub Actions tab 
   workflow_dispatch:
 
 permissions:
@@ -18,52 +19,36 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
         with:
-          version: 10.13.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          repository: WeizhengLiang/portfolio
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # ----------------------------------------------------------------------
-      # CRITICAL CHANGE: Use 'generate' and set Base URL
-      # If your repo is NOT 'username.github.io', this step is MANDATORY.
-      # It sets asset paths correctly for project pages (e.g., /repo-name/asset.js).
-      # If your repository is 'weizhengliang.github.io', change this line to:
-      # run: pnpm run generate
-      # ----------------------------------------------------------------------
-      - name: Build and Generate Static Site
-        # The NUXT_APP_BASE_URL is dynamically set to the repository name.
-        # Example: if repo is 'personal-site', base URL becomes /personal-site/
-        run: pnpm run generate
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/checkout@v7
         with:
-          # Tell GitHub Pages where to find the static files
-          static_site_generator: custom
-          
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          repository: WeizhengLiang/resume
+          path: resume
+      - name: Add the resume, and keep old links working
+        run: |
+          cp resume/public/Weizheng_Liang_Resume.pdf dist/
+          mkdir -p dist/file
+          cp dist/Weizheng_Liang_Resume.pdf "dist/file/WEIZHENG LIANG RESUME.pdf"
+          cp dist/Weizheng_Liang_Resume.pdf dist/file/resume.pdf
+          cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
         with:
-          # Nuxt 3 output directory for static files
-          path: .output/public
+          path: dist
 
   deploy:
     environment:
       name: github-pages
-    # The URL will be set by the deploy action itself
     runs-on: ubuntu-latest
     needs: build
     steps:
